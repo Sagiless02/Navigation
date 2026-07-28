@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -16,181 +15,124 @@
 }
 
 body{
-
     font-family:Arial,Helvetica,sans-serif;
-
-    background:url("background.jpeg") center/cover no-repeat fixed;
-
+    background:url("background.jpeg") center center/cover no-repeat fixed;
     min-height:100dvh;
-
     display:flex;
     justify-content:center;
     align-items:center;
-
     overflow:hidden;
-
+    position:relative;
 }
-
 
 /* Dark overlay */
 
 body::before{
-
-content:"";
-
-position:absolute;
-
-width:100%;
-height:100%;
-
-background:rgba(0,0,0,0.35);
-
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.18);
+    z-index:0;
 }
 
-
-/* Floating Sparkles */
+/* Floating hearts */
 
 .sparkles{
-
-position:fixed;
-
-width:100%;
-height:100%;
-
-overflow:hidden;
-
-pointer-events:none;
-
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
 }
-
 
 .sparkles span{
-
-position:absolute;
-
-font-size:25px;
-
-animation:float 12s linear infinite;
-
+    position:absolute;
+    font-size:24px;
+    animation:float linear infinite;
 }
-
 
 @keyframes float{
 
 0%{
-
 transform:translateY(110vh);
-
 opacity:0;
-
 }
-
 
 20%{
-
 opacity:1;
-
 }
-
 
 100%{
-
 transform:translateY(-120vh);
-
 opacity:0;
-
 }
 
 }
 
-
-
-/* Main Card */
+/* Glass Card */
 
 .card{
 
 position:relative;
-
 z-index:2;
 
 width:90%;
-
 max-width:430px;
 
 padding:35px;
 
 text-align:center;
 
-/* Transparent glass effect */
+/* Glass effect */
 
-background:rgba(255,255,255,0.35);
+background:rgba(255,255,255,.12);
 
-backdrop-filter:blur(10px);
+backdrop-filter:blur(3px);
+-webkit-backdrop-filter:blur(3px);
 
--webkit-backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,.25);
 
-border:1px solid rgba(255,255,255,0.4);
-
-border-radius:25px;
+border-radius:28px;
 
 box-shadow:
+0 15px 40px rgba(0,0,0,.25),
+inset 0 0 12px rgba(255,255,255,.15);
 
-0 20px 50px rgba(0,0,0,.25),
-
-inset 0 0 20px rgba(255,255,255,.2);
-
-animation:show 1s ease;
+animation:fadeUp .8s ease;
 
 }
 
-
-
-@keyframes show{
+@keyframes fadeUp{
 
 from{
-
 opacity:0;
-
-transform:translateY(30px);
-
+transform:translateY(25px);
 }
 
 to{
-
 opacity:1;
-
 transform:translateY(0);
-
 }
 
 }
-
-
 
 h1{
 
-font-size:32px;
-
-color:#222;
-
-margin-bottom:30px;
+font-size:34px;
+color:#fff;
+text-shadow:0 3px 12px rgba(0,0,0,.7);
+margin-bottom:35px;
 
 }
-
-
 
 /* Buttons */
 
 .btn{
 
 display:flex;
-
 align-items:center;
-
 justify-content:center;
-
 gap:15px;
-
 
 padding:18px;
 
@@ -198,119 +140,90 @@ margin:20px 0;
 
 border-radius:18px;
 
-
-color:white;
-
-text-decoration:none;
-
 font-size:18px;
-
 font-weight:bold;
 
-
-animation:glow 2s infinite;
+text-decoration:none;
+color:#fff;
 
 transition:.3s;
 
+animation:glow 2s infinite;
+
+text-shadow:0 2px 5px rgba(0,0,0,.4);
+
 }
-
-
 
 .btn:hover{
 
-transform:scale(1.05);
+transform:translateY(-4px) scale(1.03);
 
 }
-
-
 
 .waze{
-
 background:#33CCFF;
-
 }
-
 
 .google{
-
 background:#34A853;
-
 }
-
-
 
 .btn img{
 
 width:40px;
-
 height:40px;
-
 object-fit:contain;
 
 }
 
-
-
 @keyframes glow{
 
+0%{
+box-shadow:0 0 10px rgba(255,255,255,.3);
+}
 
 50%{
-
 box-shadow:
-
-0 0 25px white,
-0 0 40px rgba(255,255,255,.8);
-
+0 0 25px rgba(255,255,255,.9),
+0 0 45px rgba(255,255,255,.5);
 }
 
-
+100%{
+box-shadow:0 0 10px rgba(255,255,255,.3);
 }
 
-
+}
 
 /* Hashtags */
 
-
 .hashtags{
 
-margin-top:25px;
+margin-top:30px;
 
-font-size:14px;
-
+font-size:15px;
 font-weight:bold;
 
-color:#0066cc;
+color:white;
+
+text-shadow:0 2px 8px rgba(0,0,0,.8);
 
 line-height:1.8;
 
 }
 
-
 </style>
-
 </head>
-
 
 <body>
 
-
 <div class="sparkles" id="sparkles"></div>
-
-
 
 <div class="card">
 
-
-<h1>
-🏛️ City Kingdom Ballroom
-</h1>
-
-
+<h1>🏛️ City Kingdom Ballroom</h1>
 
 <a class="btn waze"
-
 href="https://waze.com/ul?q=3156%20Jalan%20Merak%2019%20Taman%20Punca%20Emas%2070100%20Seremban&navigate=yes">
-
 
 <img src="waze.png">
 
@@ -318,12 +231,8 @@ Open in Waze
 
 </a>
 
-
-
 <a class="btn google"
-
 href="https://www.google.com/maps/search/?api=1&query=3156+Jalan+Merak+19+Taman+Punca+Emas+70100+Seremban">
-
 
 <img src="googlemaps.png">
 
@@ -331,135 +240,76 @@ Open in Google Maps
 
 </a>
 
-
-
 <div class="hashtags">
 
 #bonesandscans<br>
-
 #whensheLIVesinMUGIsheart
 
 </div>
 
-
-
 </div>
 
-
-
-
-
-<audio id="music" autoplay loop>
-
-<source src="music.mp3" type="audio/mpeg">
-
+<audio id="music" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
 </audio>
-
-
 
 <script>
 
+// Background Music with Fade-in
 
-/* Smooth music fade in */
+const music = document.getElementById("music");
+music.volume = 0;
 
+function playMusic(){
 
-const music=document.getElementById("music");
+    music.play().then(()=>{
 
+        let volume = 0;
 
-music.volume=0;
+        const fade = setInterval(()=>{
 
+            if(volume < 0.6){
+                volume += 0.02;
+                music.volume = volume;
+            }else{
+                clearInterval(fade);
+            }
 
-function fadeMusic(){
+        },200);
 
-music.play().then(()=>{
+    }).catch(()=>{
 
+        // Safari/iPhone fallback
+        document.addEventListener("click", playMusic, {once:true});
+        document.addEventListener("touchstart", playMusic, {once:true});
 
-let volume=0;
-
-
-let fade=setInterval(()=>{
-
-
-if(volume<0.6){
-
-volume+=0.02;
-
-music.volume=volume;
-
-
-}
-
-else{
-
-clearInterval(fade);
+    });
 
 }
 
+window.addEventListener("load", playMusic);
 
-},200);
-
-
-}).catch(()=>{
-
-
-/* Some browsers require user interaction */
-
-
-document.addEventListener("click",()=>{
-
-music.play();
-
-});
-
-
-});
-
-
-}
-
-
-
-window.onload=fadeMusic;
-
-
-
-/* Sparkles */
-
+// Floating Hearts
 
 const box=document.getElementById("sparkles");
-
-
 const icons=["💖","🤍"];
-
 
 for(let i=0;i<35;i++){
 
+    const s=document.createElement("span");
 
-let s=document.createElement("span");
+    s.innerHTML=icons[Math.floor(Math.random()*icons.length)];
 
+    s.style.left=Math.random()*100+"%";
+    s.style.animationDuration=(8+Math.random()*8)+"s";
+    s.style.animationDelay=(Math.random()*10)+"s";
+    s.style.fontSize=(18+Math.random()*14)+"px";
 
-s.innerHTML=icons[Math.floor(Math.random()*icons.length)];
-
-
-s.style.left=Math.random()*100+"%";
-
-
-s.style.animationDelay=Math.random()*10+"s";
-
-
-s.style.animationDuration=(8+Math.random()*10)+"s";
-
-
-box.appendChild(s);
-
+    box.appendChild(s);
 
 }
 
-
-
 </script>
 
-
 </body>
-
 </html>
