@@ -54,183 +54,209 @@ body::before{
 @keyframes float{
 
 0%{
-transform:translateY(110vh);
-opacity:0;
+    transform:translateY(110vh);
+    opacity:0;
 }
 
 20%{
-opacity:1;
+    opacity:1;
 }
 
 100%{
-transform:translateY(-120vh);
-opacity:0;
+    transform:translateY(-120vh);
+    opacity:0;
 }
 
 }
+
 
 /* Glass Card */
 
 .card{
 
-position:relative;
-z-index:2;
+    position:relative;
+    z-index:2;
 
-width:90%;
-max-width:430px;
+    width:90%;
+    max-width:430px;
 
-padding:35px;
+    padding:35px;
 
-text-align:center;
+    text-align:center;
 
-/* Glass effect */
+    /* More transparent glass effect */
 
-background:rgba(255,255,255,.12);
+    background:rgba(255,255,255,.05);
 
-backdrop-filter:blur(3px);
--webkit-backdrop-filter:blur(3px);
+    backdrop-filter:blur(2px);
+    -webkit-backdrop-filter:blur(2px);
 
-border:1px solid rgba(255,255,255,.25);
+    border:1px solid rgba(255,255,255,.15);
 
-border-radius:28px;
+    border-radius:28px;
 
-box-shadow:
-0 15px 40px rgba(0,0,0,.25),
-inset 0 0 12px rgba(255,255,255,.15);
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.25),
+    inset 0 0 12px rgba(255,255,255,.15);
 
-animation:fadeUp .8s ease;
+    animation:fadeUp .8s ease;
 
 }
+
 
 @keyframes fadeUp{
 
 from{
-opacity:0;
-transform:translateY(25px);
+    opacity:0;
+    transform:translateY(25px);
 }
 
 to{
-opacity:1;
-transform:translateY(0);
+    opacity:1;
+    transform:translateY(0);
 }
 
 }
+
 
 h1{
 
-font-size:34px;
-color:#fff;
-text-shadow:0 3px 12px rgba(0,0,0,.7);
-margin-bottom:35px;
+    font-size:34px;
+    color:#fff;
+
+    text-shadow:
+    0 3px 12px rgba(0,0,0,.7);
+
+    margin-bottom:35px;
 
 }
+
 
 /* Buttons */
 
 .btn{
 
-display:flex;
-align-items:center;
-justify-content:center;
-gap:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
 
-padding:18px;
+    padding:18px;
 
-margin:20px 0;
+    margin:20px 0;
 
-border-radius:18px;
+    border-radius:18px;
 
-font-size:18px;
-font-weight:bold;
+    font-size:18px;
+    font-weight:bold;
 
-text-decoration:none;
-color:#fff;
+    text-decoration:none;
+    color:#fff;
 
-transition:.3s;
+    transition:.3s;
 
-animation:glow 2s infinite;
+    animation:glow 2s infinite;
 
-text-shadow:0 2px 5px rgba(0,0,0,.4);
+    text-shadow:
+    0 2px 5px rgba(0,0,0,.4);
 
 }
+
 
 .btn:hover{
 
-transform:translateY(-4px) scale(1.03);
+    transform:translateY(-4px) scale(1.03);
 
 }
 
+
+/* Transparent buttons */
+
 .waze{
-background:#33CCFF;
+    background:rgba(51,204,255,.72);
 }
 
 .google{
-background:#34A853;
+    background:rgba(52,168,83,.72);
 }
+
 
 .btn img{
 
-width:40px;
-height:40px;
-object-fit:contain;
+    width:40px;
+    height:40px;
+    object-fit:contain;
 
 }
+
 
 @keyframes glow{
 
 0%{
-box-shadow:0 0 10px rgba(255,255,255,.3);
+    box-shadow:
+    0 0 10px rgba(255,255,255,.3);
 }
 
 50%{
-box-shadow:
-0 0 25px rgba(255,255,255,.9),
-0 0 45px rgba(255,255,255,.5);
+    box-shadow:
+    0 0 25px rgba(255,255,255,.9),
+    0 0 45px rgba(255,255,255,.5);
 }
 
 100%{
-box-shadow:0 0 10px rgba(255,255,255,.3);
+    box-shadow:
+    0 0 10px rgba(255,255,255,.3);
 }
 
 }
+
 
 /* Hashtags */
 
 .hashtags{
 
-margin-top:30px;
+    margin-top:30px;
 
-font-size:15px;
-font-weight:bold;
+    font-size:15px;
 
-color:white;
+    font-weight:bold;
 
-text-shadow:0 2px 8px rgba(0,0,0,.8);
+    color:white;
 
-line-height:1.8;
+    text-shadow:
+    0 2px 8px rgba(0,0,0,.8);
+
+    line-height:1.8;
 
 }
 
-/* Pink Highlight */
+
+/* Bold words only */
 
 .pink{
-    color:#ff69b4;
-    font-weight:bold;
-    text-shadow:
-        0 0 8px rgba(255,105,180,.9),
-        0 0 16px rgba(255,105,180,.6);
+
+    color:#fff;
+
+    font-weight:900;
+
 }
 
 </style>
+
 </head>
+
 
 <body>
 
+
 <div class="sparkles" id="sparkles"></div>
+
 
 <div class="card">
 
+
 <h1>🏛️ City Kingdom Ballroom</h1>
+
 
 <a class="btn waze"
 href="https://waze.com/ul?q=3156%20Jalan%20Merak%2019%20Taman%20Punca%20Emas%2070100%20Seremban&navigate=yes">
@@ -241,6 +267,7 @@ Open in Waze
 
 </a>
 
+
 <a class="btn google"
 href="https://www.google.com/maps/search/?api=1&query=3156+Jalan+Merak+19+Taman+Punca+Emas+70100+Seremban">
 
@@ -250,25 +277,38 @@ Open in Google Maps
 
 </a>
 
+
+
 <div class="hashtags">
 
 #<span class="pink">bones</span>and<span class="pink">scans</span><br>
+
 #whenshe<span class="pink">LIV</span>esin<span class="pink">MUGI</span>sheart
 
 </div>
 
+
 </div>
 
+
+
 <audio id="music" loop preload="auto">
-    <source src="music.mp3" type="audio/mpeg">
+
+<source src="music.mp3" type="audio/mpeg">
+
 </audio>
 
+
+
 <script>
+
 
 // Background Music with Fade-in
 
 const music = document.getElementById("music");
+
 music.volume = 0;
+
 
 function playMusic(){
 
@@ -276,52 +316,81 @@ function playMusic(){
 
         let volume = 0;
 
+
         const fade = setInterval(()=>{
 
+
             if(volume < 0.6){
+
                 volume += 0.02;
+
                 music.volume = volume;
-            }else{
-                clearInterval(fade);
+
             }
+
+            else{
+
+                clearInterval(fade);
+
+            }
+
 
         },200);
 
+
     }).catch(()=>{
 
-        // Safari/iPhone fallback
+
         document.addEventListener("click", playMusic, {once:true});
+
         document.addEventListener("touchstart", playMusic, {once:true});
+
 
     });
 
 }
 
+
 window.addEventListener("load", playMusic);
+
+
 
 // Floating Hearts
 
-const box = document.getElementById("sparkles");
+const box=document.getElementById("sparkles");
 
-/* Pink, White and Red Hearts */
-const icons = ["💖", "🤍", "❤️"];
+
+// Pink, White and Red hearts
+
+const icons=["💖","🤍","❤️"];
+
 
 for(let i=0;i<35;i++){
 
+
     const s=document.createElement("span");
+
 
     s.innerHTML=icons[Math.floor(Math.random()*icons.length)];
 
+
     s.style.left=Math.random()*100+"%";
+
     s.style.animationDuration=(8+Math.random()*8)+"s";
+
     s.style.animationDelay=(Math.random()*10)+"s";
+
     s.style.fontSize=(18+Math.random()*14)+"px";
+
 
     box.appendChild(s);
 
+
 }
 
+
 </script>
+
 
 </body>
 </html>
