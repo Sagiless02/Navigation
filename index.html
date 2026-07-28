@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -16,90 +14,114 @@
     box-sizing:border-box;
 }
 
-html,body{
-    width:100%;
-    height:100%;
-    overflow:hidden;
-    font-family:Arial,Helvetica,sans-serif;
-}
-
 body{
-
+    font-family:Arial,Helvetica,sans-serif;
     background:url("background.jpeg") center center/cover no-repeat fixed;
-
+    min-height:100dvh;
     display:flex;
     justify-content:center;
     align-items:center;
-
+    overflow:hidden;
     position:relative;
-
 }
 
-/* Slight dark overlay so text is readable */
+/* Dark overlay */
 
 body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.18);
+    z-index:0;
+}
 
-content:"";
+/* Floating hearts */
 
-position:absolute;
-inset:0;
+.sparkles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
+}
 
-background:rgba(0,0,0,.18);
+.sparkles span{
+    position:absolute;
+    font-size:24px;
+    animation:float linear infinite;
+}
 
-z-index:0;
+@keyframes float{
+
+0%{
+transform:translateY(110vh);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
 
 }
 
-/* Main Content */
+/* Glass Card */
 
-.container{
+.card{
 
 position:relative;
-
 z-index:2;
+
+width:90%;
+max-width:430px;
+
+padding:35px;
 
 text-align:center;
 
-width:90%;
+/* Glass effect */
 
-max-width:500px;
+background:rgba(255,255,255,.12);
 
-animation:fadeIn 1.2s ease;
+backdrop-filter:blur(3px);
+-webkit-backdrop-filter:blur(3px);
+
+border:1px solid rgba(255,255,255,.25);
+
+border-radius:28px;
+
+box-shadow:
+0 15px 40px rgba(0,0,0,.25),
+inset 0 0 12px rgba(255,255,255,.15);
+
+animation:fadeUp .8s ease;
 
 }
 
-@keyframes fadeIn{
+@keyframes fadeUp{
 
 from{
-
 opacity:0;
-transform:translateY(40px);
-
+transform:translateY(25px);
 }
 
 to{
-
 opacity:1;
 transform:translateY(0);
-
 }
 
 }
-
-/* Title */
 
 h1{
 
-font-size:42px;
-
-color:white;
-
-font-weight:bold;
-
-text-shadow:
-0 4px 20px rgba(0,0,0,.8);
-
-margin-bottom:50px;
+font-size:34px;
+color:#fff;
+text-shadow:0 3px 12px rgba(0,0,0,.7);
+margin-bottom:35px;
 
 }
 
@@ -108,69 +130,48 @@ margin-bottom:50px;
 .btn{
 
 display:flex;
-
 align-items:center;
-
 justify-content:center;
-
 gap:15px;
-
-width:100%;
 
 padding:18px;
 
-margin:22px auto;
+margin:20px 0;
 
-border-radius:50px;
+border-radius:18px;
 
-font-size:20px;
-
+font-size:18px;
 font-weight:bold;
 
 text-decoration:none;
+color:#fff;
 
-color:white;
+transition:.3s;
 
-transition:.35s;
+animation:glow 2s infinite;
 
-backdrop-filter:blur(8px);
-
--webkit-backdrop-filter:blur(8px);
-
-box-shadow:
-0 10px 30px rgba(0,0,0,.25);
-
-animation:glow 2.5s infinite;
-
-}
-
-.waze{
-
-background:rgba(51,204,255,.78);
-
-}
-
-.google{
-
-background:rgba(52,168,83,.78);
+text-shadow:0 2px 5px rgba(0,0,0,.4);
 
 }
 
 .btn:hover{
 
-transform:translateY(-5px) scale(1.03);
+transform:translateY(-4px) scale(1.03);
 
-box-shadow:
-0 15px 40px rgba(255,255,255,.4);
+}
 
+.waze{
+background:#33CCFF;
+}
+
+.google{
+background:#34A853;
 }
 
 .btn img{
 
-width:42px;
-
-height:42px;
-
+width:40px;
+height:40px;
 object-fit:contain;
 
 }
@@ -178,25 +179,17 @@ object-fit:contain;
 @keyframes glow{
 
 0%{
-
-box-shadow:
-0 0 10px rgba(255,255,255,.2);
-
+box-shadow:0 0 10px rgba(255,255,255,.3);
 }
 
 50%{
-
 box-shadow:
-0 0 28px rgba(255,255,255,.7),
-0 0 55px rgba(255,255,255,.3);
-
+0 0 25px rgba(255,255,255,.9),
+0 0 45px rgba(255,255,255,.5);
 }
 
 100%{
-
-box-shadow:
-0 0 10px rgba(255,255,255,.2);
-
+box-shadow:0 0 10px rgba(255,255,255,.3);
 }
 
 }
@@ -205,88 +198,27 @@ box-shadow:
 
 .hashtags{
 
-margin-top:45px;
+margin-top:30px;
+
+font-size:15px;
+font-weight:bold;
 
 color:white;
 
-font-size:16px;
-
-font-weight:bold;
+text-shadow:0 2px 8px rgba(0,0,0,.8);
 
 line-height:1.8;
-
-text-shadow:
-0 2px 10px rgba(0,0,0,.9);
-
-}
-
-/* Floating Hearts */
-
-.hearts{
-
-position:fixed;
-
-top:0;
-left:0;
-
-width:100%;
-height:100%;
-
-pointer-events:none;
-
-overflow:hidden;
-
-z-index:1;
-
-}
-
-.hearts span{
-
-position:absolute;
-
-font-size:22px;
-
-animation:float linear infinite;
-
-opacity:.8;
-
-}
-
-@keyframes float{
-
-0%{
-
-transform:translateY(110vh);
-
-opacity:0;
-
-}
-
-20%{
-
-opacity:1;
-
-}
-
-100%{
-
-transform:translateY(-120vh);
-
-opacity:0;
-
-}
 
 }
 
 </style>
-
 </head>
 
 <body>
 
-<div class="hearts" id="hearts"></div>
+<div class="sparkles" id="sparkles"></div>
 
-<div class="container">
+<div class="card">
 
 <h1>🏛️ City Kingdom Ballroom</h1>
 
@@ -318,74 +250,66 @@ Open in Google Maps
 </div>
 
 <audio id="music" loop preload="auto">
-<source src="music.mp3" type="audio/mpeg">
+    <source src="music.mp3" type="audio/mpeg">
 </audio>
 
 <script>
 
-/* Music */
+// Background Music with Fade-in
 
-const music=document.getElementById("music");
-music.volume=0;
+const music = document.getElementById("music");
+music.volume = 0;
 
 function playMusic(){
 
-music.play().then(()=>{
+    music.play().then(()=>{
 
-let v=0;
+        let volume = 0;
 
-const fade=setInterval(()=>{
+        const fade = setInterval(()=>{
 
-if(v<0.6){
+            if(volume < 0.6){
+                volume += 0.02;
+                music.volume = volume;
+            }else{
+                clearInterval(fade);
+            }
 
-v+=0.02;
-music.volume=v;
+        },200);
 
-}else{
+    }).catch(()=>{
 
-clearInterval(fade);
+        // Safari/iPhone fallback
+        document.addEventListener("click", playMusic, {once:true});
+        document.addEventListener("touchstart", playMusic, {once:true});
 
-}
-
-},200);
-
-}).catch(()=>{
-
-document.addEventListener("click",playMusic,{once:true});
-document.addEventListener("touchstart",playMusic,{once:true});
-
-});
+    });
 
 }
 
-window.onload=playMusic;
+window.addEventListener("load", playMusic);
 
-/* Floating Hearts */
+// Floating Hearts
 
-const hearts=document.getElementById("hearts");
+const box=document.getElementById("sparkles");
+const icons=["💖","🤍"];
 
-const icons=["🤍","💖","✨"];
+for(let i=0;i<35;i++){
 
-for(let i=0;i<40;i++){
+    const s=document.createElement("span");
 
-const h=document.createElement("span");
+    s.innerHTML=icons[Math.floor(Math.random()*icons.length)];
 
-h.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+    s.style.left=Math.random()*100+"%";
+    s.style.animationDuration=(8+Math.random()*8)+"s";
+    s.style.animationDelay=(Math.random()*10)+"s";
+    s.style.fontSize=(18+Math.random()*14)+"px";
 
-h.style.left=Math.random()*100+"%";
-
-h.style.animationDuration=(8+Math.random()*8)+"s";
-
-h.style.animationDelay=(Math.random()*10)+"s";
-
-h.style.fontSize=(18+Math.random()*18)+"px";
-
-hearts.appendChild(h);
+    box.appendChild(s);
 
 }
 
 </script>
 
 </body>
-
 </html>
