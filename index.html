@@ -1,101 +1,465 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Navigate to Destination</title>
+
+<title>City Kingdom Ballroom</title>
 
 <style>
-body{
+
+*{
     margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
     font-family:Arial,Helvetica,sans-serif;
-    background:#f4f7fb;
+
+    background:url("background.jpg") center/cover no-repeat fixed;
+
+    min-height:100dvh;
+
     display:flex;
     justify-content:center;
     align-items:center;
-    height:100vh;
+
+    overflow:hidden;
+
 }
+
+
+/* Dark overlay */
+
+body::before{
+
+content:"";
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.35);
+
+}
+
+
+/* Floating Sparkles */
+
+.sparkles{
+
+position:fixed;
+
+width:100%;
+height:100%;
+
+overflow:hidden;
+
+pointer-events:none;
+
+}
+
+
+.sparkles span{
+
+position:absolute;
+
+font-size:25px;
+
+animation:float 12s linear infinite;
+
+}
+
+
+@keyframes float{
+
+0%{
+
+transform:translateY(110vh);
+
+opacity:0;
+
+}
+
+
+20%{
+
+opacity:1;
+
+}
+
+
+100%{
+
+transform:translateY(-120vh);
+
+opacity:0;
+
+}
+
+}
+
+
+
+/* Main Card */
 
 .card{
-    background:white;
-    width:90%;
-    max-width:420px;
-    padding:35px;
-    border-radius:20px;
-    text-align:center;
-    box-shadow:0 10px 30px rgba(0,0,0,.15);
+
+position:relative;
+
+z-index:2;
+
+width:90%;
+
+max-width:430px;
+
+padding:35px;
+
+text-align:center;
+
+/* Transparent glass effect */
+
+background:rgba(255,255,255,0.35);
+
+backdrop-filter:blur(10px);
+
+-webkit-backdrop-filter:blur(10px);
+
+border:1px solid rgba(255,255,255,0.4);
+
+border-radius:25px;
+
+box-shadow:
+
+0 20px 50px rgba(0,0,0,.25),
+
+inset 0 0 20px rgba(255,255,255,.2);
+
+animation:show 1s ease;
+
 }
+
+
+
+@keyframes show{
+
+from{
+
+opacity:0;
+
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+
 
 h1{
-    margin-top:0;
-    color:#222;
+
+font-size:32px;
+
+color:#222;
+
+margin-bottom:30px;
+
 }
 
-p{
-    color:#555;
-    margin-bottom:30px;
-}
+
+
+/* Buttons */
 
 .btn{
-    display:block;
-    text-decoration:none;
-    color:white;
-    padding:16px;
-    margin:15px 0;
-    border-radius:12px;
-    font-size:18px;
-    font-weight:bold;
-    transition:.2s;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+gap:15px;
+
+
+padding:18px;
+
+margin:20px 0;
+
+border-radius:18px;
+
+
+color:white;
+
+text-decoration:none;
+
+font-size:18px;
+
+font-weight:bold;
+
+
+animation:glow 2s infinite;
+
+transition:.3s;
+
 }
+
+
 
 .btn:hover{
-    transform:scale(1.03);
+
+transform:scale(1.05);
+
 }
+
+
 
 .waze{
-    background:#33CCFF;
+
+background:#33CCFF;
+
 }
+
 
 .google{
-    background:#34A853;
+
+background:#34A853;
+
 }
 
-.footer{
-    margin-top:25px;
-    color:#888;
-    font-size:13px;
+
+
+.btn img{
+
+width:40px;
+
+height:40px;
+
+object-fit:contain;
+
 }
+
+
+
+@keyframes glow{
+
+
+50%{
+
+box-shadow:
+
+0 0 25px white,
+0 0 40px rgba(255,255,255,.8);
+
+}
+
+
+}
+
+
+
+/* Hashtags */
+
+
+.hashtags{
+
+margin-top:25px;
+
+font-size:14px;
+
+font-weight:bold;
+
+color:#0066cc;
+
+line-height:1.8;
+
+}
+
+
 </style>
 
 </head>
 
+
 <body>
+
+
+<div class="sparkles" id="sparkles"></div>
+
+
 
 <div class="card">
 
-<h1>📍 Choose Navigation App</h1>
 
-<p>
-3156 Jalan Merak 19<br>
-Taman Punca Emas<br>
-70100 Seremban
-</p>
+<h1>
+🏛️ City Kingdom Ballroom
+</h1>
+
+
 
 <a class="btn waze"
-href="https://waze.com/ul?a=share_drive&locale=en&sd=dc6QNMv41iywCjj8rg-sd&env=row&utm_source=waze_app&utm_campaign=share_drive">
-🚗 Open in Waze
+
+href="https://waze.com/ul?q=3156%20Jalan%20Merak%2019%20Taman%20Punca%20Emas%2070100%20Seremban&navigate=yes">
+
+
+<img src="waze.png">
+
+Open in Waze
+
 </a>
+
+
 
 <a class="btn google"
-href="https://maps.app.goo.gl/qvMZWda3YyfVhTNo9?g_st=ic">
-📍 Open in Google Maps
+
+href="https://www.google.com/maps/search/?api=1&query=3156+Jalan+Merak+19+Taman+Punca+Emas+70100+Seremban">
+
+
+<img src="googlemaps.png">
+
+Open in Google Maps
+
 </a>
 
-<div class="footer">
-Created for visitors
-</div>
+
+
+<div class="hashtags">
+
+#bonesandscans<br>
+
+#whensheLIVesinMUGIsheart
 
 </div>
+
+
+
+</div>
+
+
+
+
+
+<audio id="music" autoplay loop>
+
+<source src="music.mp3" type="audio/mpeg">
+
+</audio>
+
+
+
+<script>
+
+
+/* Smooth music fade in */
+
+
+const music=document.getElementById("music");
+
+
+music.volume=0;
+
+
+function fadeMusic(){
+
+music.play().then(()=>{
+
+
+let volume=0;
+
+
+let fade=setInterval(()=>{
+
+
+if(volume<0.6){
+
+volume+=0.02;
+
+music.volume=volume;
+
+
+}
+
+else{
+
+clearInterval(fade);
+
+}
+
+
+},200);
+
+
+}).catch(()=>{
+
+
+/* Some browsers require user interaction */
+
+
+document.addEventListener("click",()=>{
+
+music.play();
+
+});
+
+
+});
+
+
+}
+
+
+
+window.onload=fadeMusic;
+
+
+
+/* Sparkles */
+
+
+const box=document.getElementById("sparkles");
+
+
+const icons=["💖","🤍"];
+
+
+for(let i=0;i<35;i++){
+
+
+let s=document.createElement("span");
+
+
+s.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+
+
+s.style.left=Math.random()*100+"%";
+
+
+s.style.animationDelay=Math.random()*10+"s";
+
+
+s.style.animationDuration=(8+Math.random()*10)+"s";
+
+
+box.appendChild(s);
+
+
+}
+
+
+
+</script>
+
 
 </body>
+
 </html>
