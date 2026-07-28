@@ -35,7 +35,7 @@ body::before{
     z-index:0;
 }
 
-/* Floating hearts */
+/* Floating Hearts */
 
 .sparkles{
     position:fixed;
@@ -211,6 +211,16 @@ line-height:1.8;
 
 }
 
+/* Pink Highlight */
+
+.pink{
+    color:#ff69b4;
+    font-weight:bold;
+    text-shadow:
+        0 0 8px rgba(255,105,180,.9),
+        0 0 16px rgba(255,105,180,.6);
+}
+
 </style>
 </head>
 
@@ -225,7 +235,7 @@ line-height:1.8;
 <a class="btn waze"
 href="https://waze.com/ul?q=3156%20Jalan%20Merak%2019%20Taman%20Punca%20Emas%2070100%20Seremban&navigate=yes">
 
-<img src="waze.png">
+<img src="waze.png" alt="Waze">
 
 Open in Waze
 
@@ -234,7 +244,7 @@ Open in Waze
 <a class="btn google"
 href="https://www.google.com/maps/search/?api=1&query=3156+Jalan+Merak+19+Taman+Punca+Emas+70100+Seremban">
 
-<img src="googlemaps.png">
+<img src="googlemaps.png" alt="Google Maps">
 
 Open in Google Maps
 
@@ -242,8 +252,8 @@ Open in Google Maps
 
 <div class="hashtags">
 
-#bonesandscans<br>
-#whensheLIVesinMUGIsheart
+#<span class="pink">bones</span>and<span class="pink">scans</span><br>
+#whenshe<span class="pink">LIV</span>esin<span class="pink">MUGI</span>sheart
 
 </div>
 
@@ -291,8 +301,10 @@ window.addEventListener("load", playMusic);
 
 // Floating Hearts
 
-const box=document.getElementById("sparkles");
-const icons=["💖","🤍"];
+const box = document.getElementById("sparkles");
+
+/* Pink, White and Red Hearts */
+const icons = ["💖", "🤍", "❤️"];
 
 for(let i=0;i<35;i++){
 
